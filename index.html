@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Victoria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400;1,700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro">
+        <div class="intro-content">
+            <h1>Hay algo que nunca te dije…</h1>
+            <button class="intro-btn" onclick="startExperience()">Descubrir</button>
+        </div>
+    </div>
+
+    <audio id="intro-emocional" src="BLESSD _ -- PALABRAS SOBRAN inicio .mp3"></audio>
+    <audio id="musica-fondo" loop src="selena_1_fusion.mp3"></audio>
+
+<button id="musicToggle" class="hidden-music-btn">
+    ❚❚
+</button>
+
+    <div class="container">
+        <h1>Para Victoria</h1>
+        <p class="subtitle">Quizá después de esto nuestros caminos sigan distintos,
+pero me alegra haberte conocido.
+Tupananchiskama. ✨</p>
+
+        <div class="galaxy-container">
+            <div id="titulo-corazon">Apreta el corazón</div>
+            <canvas class="webgl"></canvas>
+            
+
+
+ <div class="universe-overlay" id="universeOverlay">
+
+        <div class="overlay-center">
+
+            <div class="overlay-title">
+                un pequeño pedazo de lo especial que eres para mí...
+            </div>
+
+            <button id="revealUniverseBtn">
+                Un recuerdo para ti
+            </button>
+
+            
+
+        </div>
+
+    </div>
+
+            <div id="modal-carta">
+                <div class="carta">
+                    <h3>Para ti</h3>
+                    <p id="mensaje-romantico"></p>
+                    <button id="cerrar-carta">Cerrar</button>
+                </div>
+            </div>
+        </div>
+         
+<br>
+        <div class="section-divider">
+        <span>♡</span>
+        </div>
+
+
+<div class="leame-section">
+
+    <h2 class="leame-titulo">
+        Notas para tu alma
+    </h2>
+
+    <div class="leame-grid">
+
+        <div class="leame-card" onclick="revelarNota('sola')">
+            <span class="card-icon">♡ ︎</span>
+            <span>Te sientas sola</span>
+        </div>
+
+        <div class="leame-card" onclick="revelarNota('triste')">
+            <span class="card-icon">☾</span>
+            <span>Estés triste</span>
+        </div>
+
+        <div class="leame-card" onclick="revelarNota('dudas')">
+            <span class="card-icon">☆</span>
+            <span>Dudes de ti</span>
+        </div>
+
+        <div class="leame-card" onclick="revelarNota('felicidad')">
+            <span class="card-icon">❀</span>
+            <span>Quieras sonreír</span>
+        </div>
+
+    </div>
+
+    <div id="nota-contenedor"></div>
+
+</div>
+
+
+ <div class="section-divider">
+        <span>♡</span>
+        </div>
+
+
+
+        
+
+
+        <div id="menu-overlay" onclick="closeMenu()"></div>
+<nav id="side-menu">
+    <div class="menu-title">Opciones</div>
+    <div onclick="closeMenu()" class="menu-item">✧ CONTINUAR</div>
+    <div onclick="resetLevel()" class="menu-item">✧ CAMBIAR DIFICULTAD</div>
+    <div id="btn-restart-app" onclick="restartToBeginning()" class="menu-item" style="display:none;">✧ VOLVER AL INICIO</div>
+</nav>
+
+<h1 class="game-title">MEMORIES</h1>
+
+<div id="container-wrapper">
+    <div id="difficulty-screen">
+        <div id="diff-text">Fácil</div>
+        <div id="diff-size">3 X 3 • 9 PIEZAS</div>
+        <div class="slider-container">
+            <input type="range" id="diff-slider" min="1" max="4" step="1" value="1">
+        </div>
+        <button id="play-btn" onclick="start()">Comenzar</button>
+    </div>
+
+    <div id="container"></div>
+
+    <div id="final-screen">
+        <div id="congrats-text"></div>
+        <img id="final-image" src="">
+        <button id="btn-next">♡ CONTINUAR</button>
+        <button id="btn-upload" onclick="document.getElementById('file-input').click()">📷</button>
+        <input type="file" id="file-input" style="display:none;" accept="image/*">
+    </div>
+</div>
+
+<div id="swipe-hint">← Desliza a la izquierda para el menú</div>
+
+<script src="https://cdn.jsdelivr.net/npm/konva@9/konva.min.js"></script>
+
+
+
+
+
+
+
+        <div class="reveal-box">
+            <p style="opacity: 0.7; font-size: 0.95rem;">Toca o mantén presionado :</p>
+            <div class="blur-text">
+                "Pase lo que pase con nuestras vidas, siempre estuve atento a cada parte tuya. Si en algún momento necesitas a alguien que te escuche y te sostenga, ahí estaré no dudesen llamarme."
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>:</p>
+            <p class="nombre-victoria"></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    
+    <script src="java.js"></script>
+</body>
+</html>
+
+
+
+
