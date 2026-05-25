@@ -167,7 +167,7 @@ gltfLoader.load('https://assets.codepen.io/74321/heart.glb', (gltf) => {
 });
 
 // Frases Flotantes
-const frases = ["Te amo 💖", "Te quiero 💘", "Eres mi todo ✨", "Mi universo 🌟", "Bella 😍", "Princesa 🌹"];
+const frases = ["Te amo 💖", "Palabras sobran💘", "Lapizin 🌸", "Mi tentación 🔥", "Mi niña 💋", "Princesa 🌹", "Nalgoncita 🤍"];
 function crearTexto(msg, size=1.8) {
     const canvas = document.createElement("canvas");
     canvas.width = 512; canvas.height = 128;
@@ -329,25 +329,51 @@ const bancoDeFrases = {
     'sola': [
         "Aunque el universo sea inmenso, mi pensamiento siempre habita en el mismo lugar: contigo.",
         "Si te sientes sola, mira las estrellas; en cada una puse un pensamiento positivo para ti.",
-        "No estás sola, Victoria; aquí estoy yo para escucharte y sostenerte siempre.",
+        " No estás sola, Victoria; aquí estoy yo para escucharte y sostenerte siempre.",
+         "Tal vez ya no ocupe un lugar en tu vida… pero eso nunca cambió la forma en la que me preocupo por ti.",
+          "No importa cuánto tiempo pase… hay personas que uno sigue cuidando en silencio.",
+          "Aunque el mundo se sienta vacío, todavía existen personas que desean verte bien.",
+               "Incluso en las noches más silenciosas, tu luz sigue estando ahí.",
+                "Nunca olvides que tu presencia me hizo especiales muchos momentos.",
+                 "Ojalá cuando te sientas sola recuerdes que eres alguien imposible de olvidar.",
+                  
         "Mi apoyo para ti es como la gravedad: invisible, pero siempre te mantendrá firme."
     ],
+
+
     'triste': [
-        "Si hoy el día es gris, recuerda que tú eres la estrella más brillante de esta galaxia.",
+       "Si hoy el día es gris, recuerda que tú eres la estrella más brillante de esta galaxia.",
+     "No pude quedarme en tu vida… pero todavía me duele imaginarte triste.",
+        "Si algún día el mundo pesa demasiado sobre ti, espero que recuerdes lo valiosa que eres.",
+         "No dejes que un momento difícil te haga olvidar lo valiosa que eres.",
+          "",
+           "Incluso triste, sigues teniendo algo bonito que transmitir.",
         "Permítete sentir, pero no olvides que después de la noche más oscura, siempre sale el sol.",
         "Incluso las nubes más negras pasan, pero tu luz interior es permanente.",
         "Si necesitas llorar, hazlo; las flores necesitan lluvia para volver a brillar."
     ],
+
+
     'dudas': [
         "Eres capaz, eres fuerte y eres la mujer más increíble que he conocido.",
         "No dejes que un momento de duda opaque toda la luz y el talento que llevas dentro.",
         "Tu potencial es infinito, como el código que no tiene fin. Confía en lo que eres.",
+        "Nunca dudes de la mujer que eres; tienes una sensibilidad tan bonita que incluso en silencio logras transmitir paz.",
+        "Confía más en la chica soñadora que ama los museos, la música y las pequeñas cosas simples, porque ahí también vive una persona increíblemente fuerte.",
+        "A veces las personas más especiales son las que más dudan de sí mismas, sin darse cuenta de todo lo que valen",
         "A veces olvidamos lo valiosos que somos, pero yo estoy aquí para recordártelo siempre."
+        
+
     ],
+
+
     'felicidad': [
         "Tu risa es la mejor melodía de este universo. Quédate con este sentimiento.",
         "Disfruta tu paz y recuerda que te mereces cada segundo de alegría que tienes hoy.",
         "Verte feliz es el mejor resultado que este proyecto podría haber tenido.",
+        "Tu sonrisa tiene algo difícil de explicar; quizá porque se siente sincera, cálida y llena de vida, como las personas que todavía conservan un corazón noble.",
+        "Hay personas hermosas por fuera, pero tú también tienes una de las personalidades más bonitas y alegres que alguien podría encontrar.",
+        "Ojalá nunca pierdas esa esencia tan auténtica y libre que te hace tan especial, como si fueras una mezcla entre ternura, arte y música.",
         "Que esta alegría se quede grabada en tu código personal para siempre."
     ]
 };
@@ -498,26 +524,41 @@ function load() {
     img.onload = () => initPuzzle();
 }
 
+
 function initPuzzle() {
     layer.destroyChildren();
     const wrapper = document.getElementById('container-wrapper');
     const stageW = wrapper.clientWidth;
     const stageH = wrapper.clientHeight;
-    stage.width(stageW); stage.height(stageH);
+    stage.width(stageW); 
+    stage.height(stageH);
     
     let B_SIZE = stageW * 0.9, P_SIZE = B_SIZE / ROWS;
     let OX = (stageW - B_SIZE) / 2, OY = 30;
 
-    // Fondo del tablero
-    layer.add(new Konva.Rect({ x:OX, y:OY, width:B_SIZE, height:B_SIZE, fill:"#050505", stroke:"rgba(212,163,115,0.2)", strokeWidth:0.5 }));
+    // 1. Fondo del tablero optimizado
+    // Añadimos listening: false para que el rectángulo no interfiera con los clics de las piezas
+    const boardBg = new Konva.Rect({ 
+        x: OX, 
+        y: OY, 
+        width: B_SIZE, 
+        height: B_SIZE, 
+        fill: "#050505", 
+        stroke: "rgba(212,163,115,0.2)", 
+        strokeWidth: 0.5,
+        listening: false 
+    });
+    layer.add(boardBg);
 
     for(let r=0; r<ROWS; r++) {
         for(let c=0; c<COLS; c++) {
-            // Guías de posición
+            // 2. Guías de posición (Fantasmas de las piezas)
             layer.add(new Konva.Path({
                 x: OX + c * P_SIZE, y: OY + r * P_SIZE,
                 data: createPath(P_SIZE, r, c),
-                stroke: "rgba(212,163,115,0.12)", strokeWidth: 1
+                stroke: "rgba(212,163,115,0.12)", 
+                strokeWidth: 1,
+                listening: false
             }));
 
             const group = new Konva.Group({
@@ -525,32 +566,50 @@ function initPuzzle() {
                 y: B_SIZE + 80 + (Math.random() * (stageH - B_SIZE - P_SIZE - 100)),
                 draggable: true
             });
-            group.targetX = OX + c * P_SIZE; group.targetY = OY + r * P_SIZE;
+            group.targetX = OX + c * P_SIZE; 
+            group.targetY = OY + r * P_SIZE;
 
             group.add(new Konva.Path({
                 data: createPath(P_SIZE, r, c),
                 fillPatternImage: img,
                 fillPatternOffset: { x: c * (img.width/COLS), y: r * (img.height/ROWS) },
                 fillPatternScale: { x: B_SIZE/img.width, y: B_SIZE/img.height },
-                stroke: "rgba(212,163,115,0.6)", strokeWidth: 0.8
+                stroke: "rgba(212,163,115,0.6)", 
+                strokeWidth: 0.8
             }));
 
+            // --- EVENTOS ACTUALIZADOS ---
+
+            // 3. Al empezar a arrastrar: Mover la pieza al frente de todo
+            group.on('dragstart', () => {
+                group.moveToTop();
+                layer.batchDraw();
+            });
+
             group.on('dragend', () => {
-                const d = Math.sqrt(Math.pow(group.x()-group.targetX, 2) + Math.pow(group.y()-group.targetY, 2));
+                const d = Math.sqrt(Math.pow(group.x() - group.targetX, 2) + Math.pow(group.y() - group.targetY, 2));
+                
+                // Si la pieza está cerca de su lugar (margen de error del 40%)
                 if(d < P_SIZE * 0.4) {
                     group.position({ x: group.targetX, y: group.targetY }).draggable(false);
-                    group.moveToBottom(); group.moveUp();
+                    
+                    // 4. Al encajar: Mandar al fondo pero justo encima del tablero negro
+                    group.moveToBottom(); 
+                    group.moveUp(); 
+                    
                     playSparkle();
                     if("vibrate" in navigator) navigator.vibrate(40);
                     checkWin();
                 }
                 layer.batchDraw();
             });
+
             layer.add(group);
         }
     }
     layer.draw();
 }
+
 
 function createPath(s, r, c) {
     const t = s * 0.2;
@@ -616,3 +675,55 @@ document.addEventListener('touchmove', e => {
     let diff = e.touches[0].clientX - touchStartX;
     if (touchStartX < 50 && diff > 60) openMenu();
 }, {passive: true});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
